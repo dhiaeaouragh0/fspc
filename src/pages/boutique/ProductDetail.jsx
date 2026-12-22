@@ -4,6 +4,7 @@ import { Image } from '@/components/ui/image';
 import { ShoppingCart, ChevronLeft, Check, AlertCircle, Truck, ShieldCheck } from 'lucide-react';
 import { fspcApi } from '@/lib/fspcApi';
 import { formatPrice, findVariant, resolvePrice, resolveStock, resolveImages, defaultSelection } from '@/lib/fspcUtils';
+import { useProductSeo } from '@/components/Seo';
 import { useCart } from '@/lib/CartContext';
 import VariantPicker from '@/components/fs-pc/store/VariantPicker';
 import QuantityStepper from '@/components/fs-pc/store/QuantityStepper';
@@ -35,6 +36,8 @@ export default function ProductDetail() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [id]);
+
+  useProductSeo(product, notFound);
 
   const variant = product ? findVariant(product, selected) : null;
   const price = product ? resolvePrice(product, variant) : 0;

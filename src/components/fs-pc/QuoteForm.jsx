@@ -43,11 +43,11 @@ export default function QuoteForm() {
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <section id="devis" className="relative py-24 lg:py-32">
+    <section id="devis" className="relative py-24 lg:py-32 bg-[hsl(var(--card))]/40">
       <div className="max-w-5xl mx-auto px-6 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="text-xs uppercase tracking-[0.18em] text-[hsl(var(--accent))] font-semibold">
-            03 — Le Moteur à Devis
+            04 — Le Moteur à Devis
           </p>
           <h2 className="mt-3 font-heading text-4xl sm:text-5xl font-600 text-[hsl(var(--primary))] text-balance">
             Décrivez votre besoin, on s'occupe du reste.

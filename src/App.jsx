@@ -3,6 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query"
 import { queryClientInstance } from "@/lib/query-client"
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom"
 import ScrollToTop from "./components/ScrollToTop"
+import Seo from "./components/Seo"
 import Home from "@/pages/Home"
 import { CartProvider } from "@/lib/CartContext"
 import { StoreProvider } from "@/lib/StoreContext"
@@ -21,6 +22,7 @@ function App() {
       <Router>
         <StoreProvider>
           <ScrollToTop />
+          <Seo />
 
           <CartProvider>
             <Routes>
