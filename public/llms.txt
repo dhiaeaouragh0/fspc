@@ -1,0 +1,24 @@
+# Fast Solution PC (FSPC)
+
+> Magasin et atelier informatique à Birkhadem, Alger : vente de matériel informatique, location de photocopieurs et d'imprimantes, maintenance et réparation de PC, imprimantes, serveurs et réseaux.
+
+- Adresse : 77 Rue des 3 frères Djillali, Birkhadem, Alger, Algérie
+- Téléphone et WhatsApp : 0659166254
+- Horaires : samedi à jeudi, 08:30 – 18:00 ; fermé le vendredi
+- Langue du site : français. Prix en dinars algériens (DZD).
+
+## Services
+
+- Diagnostic et réparation de PC et d'ordinateurs portables
+- Maintenance d'imprimantes, de photocopieurs et de scanners
+- Location de photocopieurs et d'imprimantes pour les bureaux et les entreprises, sur devis
+- Installation de serveurs et d'onduleurs
+- Installation de systèmes Windows et Linux, modems et réseaux
+
+## Pages
+
+- [Accueil](https://fspc.dhiae.space/): services, partenaires et coordonnées
+- [Demande de devis](https://fspc.dhiae.space/#devis): formulaire pour un achat, une location ou une réparation
+- [Boutique](https://fspc.dhiae.space/boutique): catégories et produits mis en avant
+- [Tous les produits](https://fspc.dhiae.space/boutique/produits): liste complète avec filtres, prix et stock
+- [À propos](https://fspc.dhiae.space/apropos): présentation du magasin
