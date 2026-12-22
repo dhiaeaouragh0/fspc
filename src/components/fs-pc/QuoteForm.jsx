@@ -1,9 +1,38 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Wrench, Send, CheckCircle2 } from 'lucide-react';
+import { ShoppingCart, Wrench, CalendarClock, Send, CheckCircle2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+
+// label is also what the shop receives in the email.
+const intents = {
+  purchase: {
+    icon: ShoppingCart,
+    label: 'Achat matériel',
+    hint: 'Laptop, PC, imprimante…',
+    deviceLabel: 'Matériel souhaité',
+    devicePlaceholder: 'ex: Laptop Core i7',
+    issuePlaceholder: 'Configuration, budget, quantité…',
+  },
+  rental: {
+    icon: CalendarClock,
+    label: 'Location',
+    hint: 'Photocopieur, imprimante…',
+    deviceLabel: 'Machine à louer',
+    devicePlaceholder: 'ex: Photocopieur Ricoh',
+    issuePlaceholder: 'Nombre de machines, durée, volume d\'impression…',
+  },
+  maintenance: {
+    icon: Wrench,
+    label: 'Maintenance / Réparation',
+    hint: 'PC, imprimante, serveur…',
+    deviceLabel: 'Appareil concerné',
+    devicePlaceholder: 'ex: Imprimante Brother',
+    issuePlaceholder: 'Panne, symptômes, contexte…',
+  },
+};
 
 export default function QuoteForm() {
   const [intent, setIntent] = useState('maintenance');
+  const current = intents[intent];
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: '',
@@ -24,9 +53,7 @@ export default function QuoteForm() {
         name: form.name,
         phone: form.phone,
         email: form.email,
-        intent: intent === 'purchase'
-          ? 'Achat matériel'
-          : 'Maintenance / Réparation',
+        intent: current.label,
         device: form.device,
         issue: form.issue,
       },
@@ -85,37 +112,26 @@ export default function QuoteForm() {
                 <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[hsl(var(--muted-foreground))] mb-3">
                   Quel est l'objet de votre demande ?
                 </label>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setIntent('purchase')}
-                    className={`flex items-center gap-3 p-4 super-ellipse border-2 transition-all ${
-                      intent === 'purchase'
-                        ? 'border-[hsl(var(--accent))] bg-[hsl(var(--accent))]/10'
-                        : 'border-border hover:border-[hsl(var(--accent))]/50'
-                    }`}
-                  >
-                    <ShoppingCart className="w-5 h-5 text-[hsl(var(--accent))]" />
-                    <span className="text-left">
-                      <span className="block font-semibold text-[hsl(var(--primary))]">Achat matériel</span>
-                      <span className="block text-xs text-[hsl(var(--muted-foreground))]">Laptop, PC, imprimante…</span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIntent('maintenance')}
-                    className={`flex items-center gap-3 p-4 super-ellipse border-2 transition-all ${
-                      intent === 'maintenance'
-                        ? 'border-[hsl(var(--accent))] bg-[hsl(var(--accent))]/10'
-                        : 'border-border hover:border-[hsl(var(--accent))]/50'
-                    }`}
-                  >
-                    <Wrench className="w-5 h-5 text-[hsl(var(--accent))]" />
-                    <span className="text-left">
-                      <span className="block font-semibold text-[hsl(var(--primary))]">Maintenance / Réparation</span>
-                      <span className="block text-xs text-[hsl(var(--muted-foreground))]">PC, imprimante, serveur…</span>
-                    </span>
-                  </button>
+                <div className="grid sm:grid-cols-3 gap-3">
+                  {Object.entries(intents).map(([id, { icon: Icon, label, hint }]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={intent === id}
+                      onClick={() => setIntent(id)}
+                      className={`flex items-center gap-3 p-4 super-ellipse border-2 transition-all ${
+                        intent === id
+                          ? 'border-[hsl(var(--accent))] bg-[hsl(var(--accent))]/10'
+                          : 'border-border hover:border-[hsl(var(--accent))]/50'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5 shrink-0 text-[hsl(var(--accent))]" />
+                      <span className="text-left">
+                        <span className="block font-semibold text-[hsl(var(--primary))]">{label}</span>
+                        <span className="block text-xs text-[hsl(var(--muted-foreground))]">{hint}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -162,12 +178,12 @@ export default function QuoteForm() {
                 </div>
                 <div>
                   <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[hsl(var(--muted-foreground))] mb-2">
-                    {intent === 'purchase' ? 'Matériel souhaité' : 'Appareil concerné'}
+                    {current.deviceLabel}
                   </label>
                   <input
                     value={form.device}
                     onChange={update('device')}
-                    placeholder={intent === 'purchase' ? 'ex: Laptop Core i7' : 'ex: Imprimante Brother'}
+                    placeholder={current.devicePlaceholder}
                     className="w-full px-4 py-3 super-ellipse border border-input bg-[hsl(var(--background))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40"
                   />
                 </div>
@@ -182,7 +198,7 @@ export default function QuoteForm() {
                   rows={4}
                   value={form.issue}
                   onChange={update('issue')}
-                  placeholder={intent === 'purchase' ? 'Configuration, budget, quantité…' : 'Panne, symptômes, contexte…'}
+                  placeholder={current.issuePlaceholder}
                   className="w-full px-4 py-3 super-ellipse border border-input bg-[hsl(var(--background))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40 resize-none"
                 />
               </div>
