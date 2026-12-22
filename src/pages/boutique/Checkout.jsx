@@ -96,7 +96,7 @@ export default function Checkout() {
             <h2 className="font-heading text-lg font-600 text-[hsl(var(--primary))]">Livraison</h2>
             <div>
               <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[hsl(var(--muted-foreground))] mb-2">Wilaya *</label>
-              <select required value={form.wilaya} onChange={update('wilaya')} className={inputCls}>
+              <select aria-label="Wilaya" required value={form.wilaya} onChange={update('wilaya')} className={inputCls}>
                 <option value="">Sélectionnez votre wilaya</option>
                 {wilayas.map((w) => <option key={w.numero} value={w.nom}>{w.numero}. {w.nom}</option>)}
               </select>

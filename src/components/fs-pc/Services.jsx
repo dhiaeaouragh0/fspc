@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Image } from '@/components/ui/image';
-import { Wrench, Server, Printer, Wifi, Cpu, ShieldCheck } from 'lucide-react';
+import { Wrench, Server, Printer, Wifi, Cpu, ShieldCheck, CalendarClock } from 'lucide-react';
 
 const REPAIR_IMG = 'https://media.base44.com/images/public/6aa5eae5ea57554dbe9fa078/7c2fca5a5_generated_image.png';
 const SERVER_IMG = 'https://media.base44.com/images/public/6aa5eae5ea57554dbe9fa078/d3d89bfdc_generated_image.png';
 const PRINTER_IMG = 'https://media.base44.com/images/public/6aa5eae5ea57554dbe9fa078/a8d717e25_generated_image.png';
+const COPIER_IMG = 'https://media.base44.com/images/public/6aa5eae5ea57554dbe9fa078/187904fb3_generated_image.png';
 
 const services = [
   {
@@ -31,6 +32,19 @@ const services = [
       'Remplacement tambours & cartouches',
       'Maintenance préventive photocopieurs Ricoh',
       'Calibration & calibration couleur',
+    ],
+  },
+  {
+    id: 'rental',
+    name: 'Location Photocopieurs & Imprimantes',
+    icon: CalendarClock,
+    img: COPIER_IMG,
+    summary: 'Photocopieurs et imprimantes en location pour les bureaux et les entreprises.',
+    points: [
+      'Location de photocopieurs',
+      'Location d\'imprimantes',
+      'Pour bureaux & entreprises',
+      'Devis gratuit',
     ],
   },
   {
@@ -107,7 +121,7 @@ export default function Services() {
                       <div className="flex items-center gap-2">
                         <h3 className="font-heading text-lg font-600">{s.name}</h3>
                         {isActive && (
-                          <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent-foreground))] status-dot" />
+                          <span className="w-2 h-2 shrink-0 rounded-full bg-[hsl(var(--accent-foreground))] status-dot" />
                         )}
                       </div>
                       <p className={`mt-1 text-sm ${isActive ? 'text-[hsl(var(--primary-foreground))]/70' : 'text-[hsl(var(--muted-foreground))]'}`}>

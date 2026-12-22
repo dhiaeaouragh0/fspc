@@ -132,7 +132,7 @@ export default function ProductDetail() {
       {product.description && (
         <section className="mt-14 max-w-3xl">
           <h2 className="font-heading text-2xl font-600 text-[hsl(var(--primary))] mb-4">Description</h2>
-          <div className="prose prose-sm max-w-none text-[hsl(var(--foreground))]/80 leading-relaxed whitespace-pre-line">{product.description}</div>
+          <div className="prose prose-sm max-w-none text-[hsl(var(--foreground))] leading-relaxed whitespace-pre-line">{product.description}</div>
         </section>
       )}
     </div>

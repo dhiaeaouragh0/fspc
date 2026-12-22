@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Google Fonts' latin files, cut to the weights the site uses.
+   Fraunces has only weight 400: add the weight to the file before using a bold heading. */
+@font-face {
+  font-family: 'Fraunces';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/fraunces-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer base {
   :root {
     --background: 180 20% 95%;
@@ -15,7 +32,7 @@
     --secondary: 180 22% 90%;
     --secondary-foreground: 192 53% 12%;
     --muted: 180 18% 88%;
-    --muted-foreground: 175 35% 35%;
+    --muted-foreground: 175 38% 27%;
     --accent: 175 69% 22%;
     --accent-foreground: 180 20% 95%;
     --destructive: 0 72% 45%;
@@ -106,5 +123,13 @@
   }
   .frost-enter {
     animation: frost-wipe 0.6s ease-out both;
+  }
+  /* No fade: the main title must be visible from the first paint. */
+  @keyframes rise {
+    from { transform: translateY(8px); }
+    to { transform: translateY(0); }
+  }
+  .rise-enter {
+    animation: rise 0.6s ease-out both;
   }
 }
