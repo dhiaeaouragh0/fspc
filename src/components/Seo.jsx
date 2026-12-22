@@ -6,7 +6,7 @@ const SITE = 'https://fspc.dhiae.space';
 const HOME = {
   title: 'Fast Solution PC — Vente & Maintenance Informatique',
   description:
-    'Fast Solution PC (FSPC) à Birkhadem, Alger : vente de matériel informatique, maintenance et réparation de PC, imprimantes, serveurs et réseaux.',
+    'Fast Solution PC (FSPC) à Birkhadem, Alger : vente de matériel informatique, location de photocopieurs et imprimantes, réparation de PC, serveurs et réseaux.',
 };
 
 const PAGES = {

@@ -98,7 +98,7 @@ export default function Browse() {
 
             <div>
               <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[hsl(var(--muted-foreground))] mb-2">Catégorie</label>
-              <select value={category} onChange={(e) => update({ category: e.target.value, page: 1 })} className="w-full px-3 py-2.5 super-ellipse border border-input bg-[hsl(var(--background))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40">
+              <select aria-label="Catégorie" value={category} onChange={(e) => update({ category: e.target.value, page: 1 })} className="w-full px-3 py-2.5 super-ellipse border border-input bg-[hsl(var(--background))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40">
                 <option value="">Toutes</option>
                 {categories.map((c) => <option key={c._id} value={c.slug || c._id}>{c.name}</option>)}
               </select>
@@ -116,7 +116,7 @@ export default function Browse() {
             {brands.length > 0 && (
               <div>
                 <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[hsl(var(--muted-foreground))] mb-2">Marque</label>
-                <select value={brand} onChange={(e) => update({ brand: e.target.value, page: 1 })} className="w-full px-3 py-2.5 super-ellipse border border-input bg-[hsl(var(--background))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40">
+                <select aria-label="Marque" value={brand} onChange={(e) => update({ brand: e.target.value, page: 1 })} className="w-full px-3 py-2.5 super-ellipse border border-input bg-[hsl(var(--background))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40">
                   <option value="">Toutes</option>
                   {brands.map((b) => <option key={b} value={b}>{b}</option>)}
                 </select>
@@ -140,7 +140,7 @@ export default function Browse() {
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
               {loading ? '…' : `${pagination?.totalProducts ?? products.length} produit(s)`}
             </p>
-            <select value={sort} onChange={(e) => update({ sort: e.target.value, page: 1 })} className="px-3 py-2 super-ellipse border border-input bg-[hsl(var(--card))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40">
+            <select aria-label="Trier par" value={sort} onChange={(e) => update({ sort: e.target.value, page: 1 })} className="px-3 py-2 super-ellipse border border-input bg-[hsl(var(--card))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]/40">
               {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
             </select>
           </div>

@@ -1,30 +1,30 @@
-import { Toaster } from "@/components/ui/toaster"
-import { QueryClientProvider } from "@tanstack/react-query"
-import { queryClientInstance } from "@/lib/query-client"
+import { lazy, Suspense } from "react"
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom"
 import ScrollToTop from "./components/ScrollToTop"
 import Seo from "./components/Seo"
 import Home from "@/pages/Home"
 import { CartProvider } from "@/lib/CartContext"
 import { StoreProvider } from "@/lib/StoreContext"
-import StoreLayout from "@/components/fs-pc/store/StoreLayout"
-import BoutiqueHome from "@/pages/boutique/BoutiqueHome"
-import Browse from "@/pages/boutique/Browse"
-import ProductDetail from "@/pages/boutique/ProductDetail"
-import Cart from "@/pages/boutique/Cart"
-import Checkout from "@/pages/boutique/Checkout"
-import OrderConfirmation from "@/pages/boutique/OrderConfirmation"
-import About from "@/pages/boutique/About"
+
+// The shop loads when it is opened, so the home page stays light.
+const StoreLayout = lazy(() => import("@/components/fs-pc/store/StoreLayout"))
+const BoutiqueHome = lazy(() => import("@/pages/boutique/BoutiqueHome"))
+const Browse = lazy(() => import("@/pages/boutique/Browse"))
+const ProductDetail = lazy(() => import("@/pages/boutique/ProductDetail"))
+const Cart = lazy(() => import("@/pages/boutique/Cart"))
+const Checkout = lazy(() => import("@/pages/boutique/Checkout"))
+const OrderConfirmation = lazy(() => import("@/pages/boutique/OrderConfirmation"))
+const About = lazy(() => import("@/pages/boutique/About"))
 
 function App() {
   return (
-    <QueryClientProvider client={queryClientInstance}>
-      <Router>
-        <StoreProvider>
-          <ScrollToTop />
-          <Seo />
+    <Router>
+      <StoreProvider>
+        <ScrollToTop />
+        <Seo />
 
-          <CartProvider>
+        <CartProvider>
+          <Suspense fallback={<div className="min-h-screen" />}>
             <Routes>
               <Route path="/" element={<Home />} />
 
@@ -40,12 +40,10 @@ function App() {
 
               <Route path="*" element={<Home />} />
             </Routes>
-
-            <Toaster />
-          </CartProvider>
-        </StoreProvider>
-      </Router>
-    </QueryClientProvider>
+          </Suspense>
+        </CartProvider>
+      </StoreProvider>
+    </Router>
   )
 }
 

@@ -17,7 +17,7 @@ export default function Hero() {
         }}
       />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-36 pb-20 lg:pt-44 lg:pb-28 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="frost-enter">
+        <div className="rise-enter">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 super-ellipse border border-white/20 bg-white/5 text-xs font-medium uppercase tracking-[0.15em] text-[hsl(var(--background))]/90">
             <span className="w-1.5 h-1.5 rounded-full bg-[hsl(var(--accent-foreground))] status-dot" />
             Sub-Zero Clarity · Maintenance & Vente

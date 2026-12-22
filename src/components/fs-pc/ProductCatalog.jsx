@@ -6,6 +6,16 @@ import ProductCard from '@/components/fs-pc/store/ProductCard';
 import LoadingState from '@/components/fs-pc/store/LoadingState';
 
 const GALLERY_IMG = 'https://media.base44.com/images/public/6aa5eae5ea57554dbe9fa078/187904fb3_generated_image.png';
+const galleryUrl = (size) =>
+  `${GALLERY_IMG}/v1/fill/w_${size},h_${size},al_c,q_85,enc_webp,quality_auto/gallery.webp`;
+const galleryProps = {
+  src: galleryUrl(800),
+  srcSet: [400, 640, 800, 1024].map((w) => `${galleryUrl(w)} ${w}w`).join(', '),
+  sizes: '(min-width: 1024px) 400px, 100vw',
+  width: 1024,
+  height: 1024,
+  loading: 'lazy',
+};
 
 const fallbackCategories = [
   { icon: Laptop, label: 'Ordinateurs portables', spec: 'Laptops pro & gaming' },
@@ -118,7 +128,7 @@ export default function ProductCatalog() {
         ) : featured.length === 0 ? (
           <div className="grid lg:grid-cols-3 gap-5">
             <div className="lg:row-span-2 relative super-ellipse overflow-hidden border border-border min-h-[280px]">
-              <img src={GALLERY_IMG} alt="Matériel informatique FS PC" className="w-full h-full object-cover" />
+              <img {...galleryProps} alt="Matériel informatique FS PC" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary))]/80 via-[hsl(var(--primary))]/10 to-transparent" />
               <div className="absolute bottom-0 left-0 p-7">
                 <p className="text-xs uppercase tracking-[0.15em] text-[hsl(var(--background))]/70">Galerie</p>
@@ -138,7 +148,7 @@ export default function ProductCatalog() {
         ) : (
           <div className="grid lg:grid-cols-3 gap-5">
             <div className="lg:row-span-2 relative super-ellipse overflow-hidden border border-border min-h-[280px] lg:min-h-full">
-              <img src={GALLERY_IMG} alt="Matériel informatique FS PC" className="w-full h-full object-cover" />
+              <img {...galleryProps} alt="Matériel informatique FS PC" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary))]/80 via-[hsl(var(--primary))]/10 to-transparent" />
               <div className="absolute bottom-0 left-0 p-7">
                 <p className="text-xs uppercase tracking-[0.15em] text-[hsl(var(--background))]/70">Galerie</p>
