@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Laptop, Printer, Server, HardDrive, Monitor, Wifi, ArrowRight } from 'lucide-react';
 import { fspcApi } from '@/lib/fspcApi';
-import { Image } from '@/components/ui/image';
 import ProductCard from '@/components/fs-pc/store/ProductCard';
 import LoadingState from '@/components/fs-pc/store/LoadingState';
 

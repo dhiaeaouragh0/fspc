@@ -2,7 +2,6 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { fspcApi } from '@/lib/fspcApi';
-import { formatPrice } from '@/lib/fspcUtils';
 import ProductCard from '@/components/fs-pc/store/ProductCard';
 import LoadingState from '@/components/fs-pc/store/LoadingState';
 import EmptyState from '@/components/fs-pc/store/EmptyState';
