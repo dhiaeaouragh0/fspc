@@ -9,7 +9,7 @@ import SiteFooter from '@/components/fs-pc/SiteFooter';
 export default function Home() {
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <Navbar />
+      <Navbar overDark />
       <main>
         <Hero />
         <ProductCatalog />

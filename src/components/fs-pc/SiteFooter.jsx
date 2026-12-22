@@ -1,12 +1,12 @@
 import React from 'react';
-import { MapPin, Phone, Clock, Cpu } from 'lucide-react';
+import { MapPin, Phone, Clock } from 'lucide-react';
+import Logo from '@/components/fs-pc/Logo';
 import { useStore } from '@/lib/StoreContext';
 
 export default function SiteFooter() {
   const { store } = useStore();
 
   const storeName = store?.name || 'Fast Solution PC';
-  const logo = store?.logo;
   const phone = store?.phone;
   const whatsapp = store?.whatsapp;
   const address = store?.address;
@@ -22,23 +22,7 @@ export default function SiteFooter() {
 
           {/* Store identity */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5">
-              {logo ? (
-                <img
-                  src={logo}
-                  alt={storeName}
-                  className="w-10 h-10 object-contain"
-                />
-              ) : (
-                <span className="grid place-items-center w-10 h-10 super-ellipse bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))]">
-                  <Cpu className="w-5 h-5" />
-                </span>
-              )}
-
-              <span className="font-heading text-2xl font-600">
-                {storeName}
-              </span>
-            </div>
+            <Logo light className="h-9" />
 
             <p className="mt-5 text-[hsl(var(--primary-foreground))]/70 max-w-md leading-relaxed">
               {description ||

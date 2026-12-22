@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Cpu } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import Logo from '@/components/fs-pc/Logo';
 
 const navLinks = [
   { label: 'Services', href: '/#services' },
@@ -8,7 +9,8 @@ const navLinks = [
   { label: 'Contact', href: '/#contact' },
 ];
 
-export default function Navbar() {
+// overDark: the page starts with a dark block under the header (home page).
+export default function Navbar({ overDark = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -23,6 +25,12 @@ export default function Navbar() {
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
+
+  // White on the dark block, dark once the header has its light background.
+  const light = overDark && !scrolled;
+  const linkClass = `text-sm font-medium transition-colors hover:text-[hsl(var(--accent))] ${
+    light ? 'text-white/90' : 'text-[hsl(var(--foreground))]/80'
+  }`;
 
   const closeMenu = () => {
     setOpen(false);
@@ -42,15 +50,9 @@ export default function Navbar() {
         <Link
           to="/"
           onClick={closeMenu}
-          className="flex items-center gap-2.5 group"
+          className="flex items-center shrink-0"
         >
-          <span className="grid place-items-center w-10 h-10 super-ellipse bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
-            <Cpu className="w-5 h-5" />
-          </span>
-
-          <span className="font-heading text-xl font-600 tracking-tight text-[hsl(var(--primary))]">
-            FS<span className="text-[hsl(var(--accent))]"> PC</span>
-          </span>
+          <Logo light={light} />
         </Link>
 
         {/* Desktop navigation */}
@@ -59,7 +61,7 @@ export default function Navbar() {
           {/* Boutique */}
           <Link
             to="/boutique"
-            className="text-sm font-medium text-[hsl(var(--foreground))]/80 hover:text-[hsl(var(--accent))] transition-colors"
+            className={linkClass}
           >
             Boutique
           </Link>
@@ -69,7 +71,7 @@ export default function Navbar() {
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-[hsl(var(--foreground))]/80 hover:text-[hsl(var(--accent))] transition-colors"
+              className={linkClass}
             >
               {link.label}
             </a>
@@ -87,7 +89,7 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           type="button"
-          className="md:hidden p-2 text-[hsl(var(--primary))]"
+          className={`md:hidden p-2 ${light ? 'text-white' : 'text-[hsl(var(--primary))]'}`}
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={open}
