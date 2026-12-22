@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Clock, Cpu } from 'lucide-react';
+import { MapPin, Phone, Clock, Cpu } from 'lucide-react';
 import { useStore } from '@/lib/StoreContext';
 
 export default function SiteFooter() {
