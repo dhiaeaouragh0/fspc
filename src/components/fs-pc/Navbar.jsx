@@ -5,6 +5,7 @@ import Logo from '@/components/fs-pc/Logo';
 
 const navLinks = [
   { label: 'Services', href: '/#services' },
+  { label: 'Partenaires', href: '/#partenaires' },
   { label: 'Devis', href: '/#devis' },
   { label: 'Contact', href: '/#contact' },
 ];
@@ -56,7 +57,7 @@ export default function Navbar({ overDark = false }) {
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
 
           {/* Boutique */}
           <Link
@@ -89,7 +90,7 @@ export default function Navbar({ overDark = false }) {
         {/* Mobile menu button */}
         <button
           type="button"
-          className={`md:hidden p-2 ${light ? 'text-white' : 'text-[hsl(var(--primary))]'}`}
+          className={`lg:hidden p-2 ${light ? 'text-white' : 'text-[hsl(var(--primary))]'}`}
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={open}
@@ -104,7 +105,7 @@ export default function Navbar({ overDark = false }) {
 
       {/* Mobile navigation */}
       {open && (
-        <div className="md:hidden frost-glass bg-[hsl(var(--background))]/95 border-b border-border">
+        <div className="lg:hidden frost-glass bg-[hsl(var(--background))]/95 border-b border-border">
           <div className="px-6 py-6 flex flex-col gap-4">
 
             <Link

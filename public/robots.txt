@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fspc.dhiae.space/sitemap.xml
