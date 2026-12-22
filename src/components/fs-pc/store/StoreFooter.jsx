@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Cpu, MapPin, Phone, MessageCircle, Instagram, Facebook } from 'lucide-react';
+import { MapPin, Phone, MessageCircle, Instagram, Facebook } from 'lucide-react';
+import Logo from '@/components/fs-pc/Logo';
 import { fspcApi } from '@/lib/fspcApi';
 
 export default function StoreFooter() {
@@ -15,16 +16,7 @@ export default function StoreFooter() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
         <div className="grid lg:grid-cols-4 gap-10">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5">
-              {store?.logo ? (
-                <img src={store.logo} alt={name} className="h-9 w-auto object-contain bg-white/5 p-1 super-ellipse" />
-              ) : (
-                <span className="grid place-items-center w-10 h-10 super-ellipse bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))]">
-                  <Cpu className="w-5 h-5" />
-                </span>
-              )}
-              <span className="font-heading text-2xl font-600">{name}</span>
-            </div>
+            <Logo light className="h-9" />
             <p className="mt-5 text-[hsl(var(--primary-foreground))]/70 max-w-md leading-relaxed">
               {store?.description || 'PC Gaming, composants, périphériques et accessoires. Livraison partout en Algérie, paiement à la livraison.'}
             </p>
